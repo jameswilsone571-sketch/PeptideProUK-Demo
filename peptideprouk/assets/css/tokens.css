@@ -1,0 +1,91 @@
+/* PeptideProUK design tokens
+   Every colour, size and duration used on the site is defined here. */
+
+@font-face {
+  font-family: "Sora";
+  src: url("../fonts/sora-latin-variable.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Supplied palette */
+  --midnight: #06111f;
+  --navy: #0a192b;
+  --raised: #0d2035;
+  --blue: #087bfa;
+  --cyan: #00c8ff;
+  --white: #ffffff;
+  --mist: #b9c7d8;
+  --line: #203750;
+
+  /* Derived for contrast. White on --blue is 4.02:1, below WCAG AA for
+     button text, so fills use --action (5.17:1). --control outlines form
+     fields at more than 3:1 on every section background. */
+  --action: #0769dc;
+  --control: #5c7ca0;
+  --haze: #8fa3ba;
+  --steel: #6e8cae;
+
+  /* Type */
+  --display: "Sora", "Avenir Next", "Segoe UI", sans-serif;
+  --text: "Inter", "Helvetica Neue", Arial, sans-serif;
+
+  --t-h2: clamp(2.125rem, 1.58rem + 1.78vw, 3.5rem);
+  --t-h3: 1.25rem;
+  --t-lead: clamp(1.1875rem, 1.07rem + 0.42vw, 1.4375rem);
+  --t-body: 1.0625rem;
+  --t-small: 0.9375rem;
+  --t-label: 0.8125rem;
+
+  /* Space, 8px base */
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 32px;
+  --s5: 48px;
+  --s6: 64px;
+  --s7: 96px;
+  --section: clamp(88px, 10.5vw, 160px);
+
+  /* Layout */
+  --wrap: 1400px;
+  --margin: clamp(20px, 5.55vw, 80px);
+  --edge: max(var(--margin), calc((100% - var(--wrap)) / 2));
+  --header-h: 88px;
+  --radius: 4px;
+
+  /* Hero geometry. --u is one design pixel of the 1440 x 900 artboard; the
+     chain, the headline and the notched photograph all scale from it, so the
+     last residue always lands in the corner of the photograph. */
+  --hero-h: clamp(640px, 88vh, 1000px);
+  --hero-h: clamp(640px, 88svh, 1000px);
+  --u: min(calc(100vw / 1440), calc((var(--hero-h) - 70px) / 721));
+  --chain-left: calc(100% - 700 * var(--u));
+  --k: calc(40 * var(--u));
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --fast: 180ms;
+  --base: 320ms;
+  --slow: 900ms;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --header-h: 68px;
+    --t-body: 1rem;
+    --u: clamp(0.41px, calc(100vw / 780), 0.86px);
+    --chain-left: calc(50% - 470 * var(--u));
+    --k: 28px;
+  }
+}
